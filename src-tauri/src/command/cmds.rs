@@ -162,7 +162,7 @@ pub fn notification(app: AppHandle, params: NotificationParams) -> Result<(), St
     #[cfg(windows)]
     {
         use std::path::MAIN_SEPARATOR as SEP;
-        let curr_dir = get_exe_dir(true);
+        let curr_dir = get_exe_dir();
         // set the notification's System.AppUserModel.ID only when running the installed app
         if !(curr_dir.ends_with(format!("{SEP}target{SEP}debug").as_str())
             || curr_dir.ends_with(format!("{SEP}target{SEP}release").as_str()))
